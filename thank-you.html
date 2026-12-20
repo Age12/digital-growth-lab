@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thank you | Digital Growth Lab</title>
+<meta name="theme-color" content="#0B1F3A">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="site.css">
+</head>
+<body data-pv="thank_you_page_view">
+<header><div class="w">
+<a class="logo" href="index.html"><i>DG</i>Digital Growth Lab</a>
+<nav aria-label="Main"><a href="index.html#how">How it works</a><a href="index.html#faq">FAQ</a><a class="btn" href="index.html">Home</a></nav>
+</div></header>
+<main class="simple"><div class="w thanks">
+<div class="tick"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#04281c" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+<h1>Thank you<span id="tn"></span>. You are registered.</h1>
+<p class="lead">Your Beginner's Guide to Affiliate Marketing in Nigeria is ready.</p>
+<div class="fcard">
+<ol><li>Tap the button below to download the PDF.</li><li id="em" hidden>We have also emailed you a copy. If it is not there in a few minutes, check Spam or Promotions.</li><li>Start with Chapter 1, then finish with the 7-day plan.</li></ol>
+<a class="btn" id="dl" href="#" download>DOWNLOAD THE GUIDE (PDF)</a>
+<a class="btn alt" id="wa" href="#" target="_blank" rel="noopener">CHAT ON WHATSAPP (OPTIONAL)</a>
+<p class="fine">Having trouble with the download? Email us at <a href="mailto:digitalgrowthlab4@gmail.com">digitalgrowthlab4@gmail.com</a>.</p>
+</div></div></main>
+<script src="config.js"></script>
+<script>
+try{var n=sessionStorage.getItem("dgl_name");if(n)document.getElementById("tn").textContent=", "+n}catch(x){}
+var dl=document.getElementById("dl");dl.href=CFG.GUIDE_URL;dl.addEventListener("click",function(){DGL.track("guide_download",{})});
+if(CFG.EMAIL_DELIVERY)document.getElementById("em").hidden=false;
+var wa=document.getElementById("wa");wa.href=DGL.wa("Hello Digital Growth Lab, I just downloaded the Beginner's Guide to Affiliate Marketing in Nigeria.");
+wa.addEventListener("click",function(){DGL.track("whatsapp_click",{location:"thank_you"})});
+</script>
+</body>
+</html>

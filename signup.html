@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Get the Free Beginner's Guide | Digital Growth Lab</title>
+<meta name="theme-color" content="#0B1F3A">
+<meta name="description" content="Sign up to download the free Beginner's Guide to Affiliate Marketing in Nigeria from Digital Growth Lab.">
+<link rel="stylesheet" href="site.css">
+</head>
+<body data-pv="signup_page_view">
+<header><div class="w">
+<a class="logo" href="index.html"><i>DG</i>Digital Growth Lab</a>
+<nav aria-label="Main"><a href="index.html#how">How it works</a><a href="index.html#faq">FAQ</a><a class="btn" href="index.html">Home</a></nav>
+</div></header>
+<main class="simple"><div class="w">
+<div>
+<h1>Get the free Beginner's Guide</h1>
+<p class="lead">The Beginner's Guide to Affiliate Marketing in Nigeria. A practical PDF that explains the model in order and gives you tools to practise.</p>
+<ul><li>Who pays whom, with a worked naira example</li><li>A product scorecard</li><li>How leads and sales funnels work</li><li>The numbers that matter: CPL, CAC, ROAS</li><li>Scam warning signs and a 7-day plan</li></ul>
+</div>
+<div class="fcard">
+<form id="gf" novalidate>
+<h2 style="font-size:1.3rem">Where should we send it?</h2>
+<label>First name <small>(required)</small><input name="name" autocomplete="given-name" required></label>
+<label>Email address <small>(required)</small><input name="email" type="email" inputmode="email" autocomplete="email" required></label>
+<label>WhatsApp number <small>(optional)</small><input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="0803 000 0000"></label>
+<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<label class="chk"><input type="checkbox" name="consent"><span>Yes, I would like to receive educational and promotional messages from Digital Growth Lab by email and, if I gave a number, WhatsApp. I can unsubscribe or reply STOP at any time. <b>Optional: you get the guide either way.</b></span></label>
+<p class="err" id="err" role="alert"></p>
+<button class="btn" type="submit" id="sb">GET MY FREE GUIDE</button>
+<p class="fine">We use your details to give you the guide. See our <a href="index.html#privacy">privacy notice</a>.</p>
+</form></div>
+</div></main>
+<script src="config.js"></script>
+<script>
+var f=document.getElementById("gf"),err=document.getElementById("err"),sb=document.getElementById("sb");
+f.addEventListener("submit",function(e){e.preventDefault();var d=new FormData(f);if(d.get("website"))return;
+ var n=(d.get("name")||"").trim(),m=(d.get("email")||"").trim(),raw=(d.get("phone")||"").trim(),p=raw?DGL.phone(raw):"";
+ if(n.length<2)return err.textContent="Please enter your first name.";
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m))return err.textContent="Please enter a valid email address.";
+ if(raw&&(p.length<10||p.length>15||(p.indexOf("234")===0&&p.length!==13)))return err.textContent="That WhatsApp number looks incorrect. Example: 0803 000 0000, or leave it empty.";
+ if(!CFG.FORM_URL)return err.textContent="Sign-up is not connected yet. (Site owner: set FORM_URL in config.js.)";
+ err.textContent="";sb.disabled=true;sb.textContent="SENDING...";
+ var u=DGL.utm(),lead={name:n,email:m,phone:p?"+"+p:"",consent:!!d.get("consent"),page:location.href,referrer:document.referrer,utm_source:u.utm_source||"",utm_medium:u.utm_medium||"",utm_campaign:u.utm_campaign||"",utm_content:u.utm_content||""};
+ var c=new AbortController(),t=setTimeout(function(){c.abort()},20000);
+ fetch(CFG.FORM_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(lead),signal:c.signal,redirect:"follow"})
+ .then(function(r){return r.json()}).then(function(j){clearTimeout(t);if(!j||!j.ok)throw new Error(j&&j.error||"failed");
+  DGL.track("lead_submit",{location:"signup",consent:lead.consent},"Lead");try{sessionStorage.setItem("dgl_name",n)}catch(x){}
+  setTimeout(function(){location.href="thank-you.html"},300)})
+ .catch(function(){clearTimeout(t);sb.disabled=false;sb.textContent="GET MY FREE GUIDE";err.textContent="Sorry, we could not save your details. Check your connection and try again, or message us on WhatsApp."})});
+</script>
+</body>
+</html>
