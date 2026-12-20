@@ -3,7 +3,7 @@ var CFG={
  WA:"2348087139201",          // WhatsApp number, international format, no + or spaces
  GA_ID:"",                    // Google Analytics ID, e.g. "G-XXXXXXXXXX"
  PIXEL_ID:"",                 // Meta Pixel ID, e.g. "123456789012345"
- FORM_URL:"",                 // Your Google Apps Script web app URL (see SETUP.md)
+ FORM_URL:"https://script.google.com/macros/s/AKfycbyTdYMg4ZqtC02miSSselJtKmovBElSs4JsCffOmaHb3UMJK2TBSCqaVA4cpyckDBKSSA/exec",                 // Your Google Apps Script web app URL (see SETUP.md)
  GUIDE_URL:"guide.pdf",       // Path to the PDF you uploaded next to these pages
  EMAIL_DELIVERY:false         // Set true only after the Apps Script is set up to email the PDF
 };
