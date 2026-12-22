@@ -23,7 +23,50 @@
 <a class="btn alt" id="wa" href="#" target="_blank" rel="noopener">Chat with us on WhatsApp</a>
 <p class="fine">Having trouble with the download? Email us at <a href="mailto:digitalgrowthlab4@gmail.com">digitalgrowthlab4@gmail.com</a>.</p>
 </div></div></main>
-<script src="config.js"></script>
+<!-- DGL: AMSS recommendation (start) -->
+<style>
+.dgl-next{background:#F4F8FB;padding:40px 16px;}
+.dgl-next *{box-sizing:border-box;}
+.dgl-next__inner{max-width:720px;margin:0 auto;background:#fff;border:1px solid #DCE6EE;border-top:4px solid #10B981;border-radius:16px;padding:28px 22px;box-shadow:0 6px 24px rgba(11,31,58,.08);color:#0B1F3A;line-height:1.6;}
+.dgl-next__eyebrow{margin:0 0 6px;font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#047857;}
+.dgl-next__title{margin:0 0 12px;font-size:clamp(1.4rem,5vw,1.9rem);line-height:1.25;color:#0B1F3A;}
+.dgl-next p{margin:0 0 14px;}
+.dgl-next__list{list-style:none;margin:18px 0;padding:0;display:grid;grid-template-columns:1fr;gap:10px;}
+.dgl-next__list li{position:relative;padding:10px 12px 10px 40px;background:#F4F8FB;border-radius:10px;font-weight:600;}
+.dgl-next__list li::before{content:"\2713";position:absolute;left:12px;top:50%;transform:translateY(-50%);width:20px;height:20px;border-radius:50%;background:#10B981;color:#0B1F3A;font-size:.8rem;font-weight:800;display:flex;align-items:center;justify-content:center;}
+.dgl-next__quote{margin:18px 0;padding:12px 16px;border-left:4px solid #10B981;background:#F4F8FB;border-radius:0 10px 10px 0;font-style:italic;}
+.dgl-next__btn{display:block;width:100%;text-align:center;padding:15px 20px;background:#10B981;color:#0B1F3A;font-weight:800;font-size:1.05rem;text-decoration:none;border-radius:10px;border:2px solid #10B981;transition:background .2s,color .2s;}
+.dgl-next__btn:hover,.dgl-next__btn:focus{background:#0B1F3A;color:#fff;border-color:#0B1F3A;}
+.dgl-next__note{margin:14px 0 0;font-size:.82rem;color:#4A5B6E;}
+@media (min-width:560px){
+ .dgl-next{padding:56px 24px;}
+ .dgl-next__inner{padding:36px 36px;}
+ .dgl-next__list{grid-template-columns:1fr 1fr;}
+ .dgl-next__btn{display:inline-block;width:auto;padding:15px 32px;}
+}
+</style>
+
+<section class="dgl-next" aria-labelledby="dgl-next-title">
+  <div class="dgl-next__inner">
+    <p class="dgl-next__eyebrow">Optional next step</p>
+    <h2 class="dgl-next__title" id="dgl-next-title">Ready to Go Beyond the Basics?</h2>
+    <p>Your free guide introduces the fundamentals of affiliate marketing. If you want to go deeper, <strong>Affiliate Marketing Sales Secret (AMSS)</strong> is a structured training programme for people who want to develop their affiliate marketing and online sales skills.</p>
+    <p>The training covers areas such as:</p>
+    <ul class="dgl-next__list">
+      <li>Product selection</li>
+      <li>Marketing</li>
+      <li>Customer acquisition</li>
+      <li>Sales funnels</li>
+      <li>Advertising</li>
+      <li>Follow-up</li>
+    </ul>
+    <p class="dgl-next__quote">I've personally gone through most of the training, and what impressed me most was the depth and practical nature of its lessons.</p>
+    <p>This is completely optional. Read the full details and the course information on the sales page before you decide.</p>
+    <a class="dgl-next__btn" href="https://selar.com/p/k4gk?affiliate=as78" target="_blank" rel="sponsored noopener noreferrer" data-cta="amss_thankyou">Explore AMSS Training</a>
+    <p class="dgl-next__note">Disclosure: Digital Growth Lab may earn a commission if you purchase through this link, at no additional cost to you.</p>
+  </div>
+</section>
+<!-- DGL: AMSS recommendation (end) --><script src="config.js"></script>
 <script>
 try{var n=sessionStorage.getItem("dgl_name");if(n)document.getElementById("tn").textContent=", "+n}catch(x){}
 var dl=document.getElementById("dl");dl.href=CFG.GUIDE_URL;dl.addEventListener("click",function(){DGL.track("guide_download",{})});
